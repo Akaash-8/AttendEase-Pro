@@ -3,7 +3,7 @@ import { Mail, CheckCircle2, BookOpen } from 'lucide-react';
 
 export const EmailLogsView = ({ logs }) => {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl p-4">
+    <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-white/10 p-5">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
           <Mail className="w-4 h-4 text-indigo-400" /> Outbound Absence Notice Dispatch Audit Log

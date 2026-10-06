@@ -33,7 +33,7 @@ export const Navbar = ({
   const currentClass = availableClasses.find((c) => c.id === selectedClassId) || availableClasses[0];
 
   return (
-    <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <header className="glass-card border-b border-white/10 sticky top-0 z-30 shadow-2xl backdrop-blur-2xl bg-slate-950/85">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between py-3 gap-4">
           {/* Logo & Portal Info */}
@@ -216,12 +216,12 @@ export const Navbar = ({
             onClick={() => setActiveTab('analytics')}
             className={`flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold rounded-t-lg transition-all border-b-2 shrink-0 ${
               activeTab === 'analytics'
-                ? 'border-indigo-500 text-indigo-400 bg-slate-800/40'
+                ? 'border-indigo-500 text-indigo-400 bg-slate-800/60 shadow-inner'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
-            Defaulter Analytics
+            <span>Academic Analytics &amp; Charts</span>
           </button>
 
           <button

@@ -445,7 +445,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-academic-mesh relative text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+      {/* Dynamic Animated Ambient Background Orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl animate-orb-1" />
+        <div className="absolute top-1/4 -right-32 w-[30rem] h-[30rem] bg-purple-600/10 rounded-full blur-3xl animate-orb-2" />
+        <div className="absolute bottom-10 left-1/4 w-[28rem] h-[28rem] bg-emerald-600/10 rounded-full blur-3xl animate-orb-1" />
+        <div className="absolute inset-0 bg-academic-grid opacity-50" />
+      </div>
+
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -462,10 +470,10 @@ export default function App() {
         onOpenStaffProfile={() => setIsStaffProfileOpen(true)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 relative z-10">
         {/* Class Context Banner (shown on Attendance & Analytics tabs) */}
         {(activeTab === 'attendance' || activeTab === 'analytics') && (
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden backdrop-blur-sm">
+          <div className="glass-card rounded-2xl p-4 sm:p-5 shadow-2xl relative overflow-hidden backdrop-blur-xl border border-white/10">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -580,8 +588,16 @@ export default function App() {
           />
         )}
 
-        {/* Tab 4: Defaulter Analytics */}
-        {activeTab === 'analytics' && <AnalyticsView students={students} />}
+        {/* Tab 4: Comprehensive Academic Analytics & Charts */}
+        {activeTab === 'analytics' && (
+          <AnalyticsView
+            students={students}
+            currentClass={currentClass}
+            records={records}
+            holidays={holidays}
+            classTopics={classTopics}
+          />
+        )}
 
         {/* Tab 5: Outbound Email Dispatch Logs */}
         {activeTab === 'logs' && <EmailLogsView logs={logs} />}

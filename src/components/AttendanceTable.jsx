@@ -34,7 +34,7 @@ export const AttendanceTable = ({
   });
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+    <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-white/10">
       {/* Holiday Notice Banner (if selected date is a holiday) */}
       {holidayInfo && (
         <div className="bg-gradient-to-r from-rose-950/70 via-indigo-950/40 to-slate-900 border-b border-rose-800/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

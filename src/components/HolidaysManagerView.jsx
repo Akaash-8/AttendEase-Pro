@@ -75,7 +75,7 @@ export const HolidaysManagerView = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-card border border-white/10 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
@@ -95,7 +95,7 @@ export const HolidaysManagerView = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Declare New Holiday Form */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div className="glass-card border border-white/10 rounded-2xl p-5 shadow-xl">
             <h4 className="text-sm font-bold text-white flex items-center gap-2 mb-3">
               <PlusCircle className="w-4 h-4 text-indigo-400" />
               Declare a New Holiday
@@ -186,7 +186,7 @@ export const HolidaysManagerView = ({
 
         {/* Right Column: List of Configured Holidays */}
         <div className="lg:col-span-7">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div className="glass-card border border-white/10 rounded-2xl p-5 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-indigo-400" />

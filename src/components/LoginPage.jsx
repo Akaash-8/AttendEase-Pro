@@ -75,9 +75,17 @@ export const LoginPage = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-academic-mesh relative text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+      {/* Ambient Glowing Orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl animate-orb-1" />
+        <div className="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-purple-600/12 rounded-full blur-3xl animate-orb-2" />
+        <div className="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] bg-emerald-600/10 rounded-full blur-3xl animate-orb-1" />
+        <div className="absolute inset-0 bg-academic-grid opacity-40" />
+      </div>
+
       {/* Top Banner / Navbar */}
-      <header className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-20">
+      <header className="glass-card border-b border-white/10 sticky top-0 z-20 backdrop-blur-2xl bg-slate-950/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/25">
@@ -168,9 +176,9 @@ export const LoginPage = ({ onLogin }) => {
           </div>
 
           {/* Right Column: Login Form & Quick Select */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 relative z-10">
             {/* Login Card */}
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+            <div className="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl relative overflow-hidden border border-white/10">
               <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl -z-10 pointer-events-none" />
 
               <div className="flex items-center justify-between mb-6">
@@ -264,7 +272,7 @@ export const LoginPage = ({ onLogin }) => {
             </div>
 
             {/* Quick Demo Staff Login Cards */}
-            <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5">
+            <div className="glass-card rounded-2xl p-5 border border-white/10">
               <div className="flex items-center justify-between mb-3.5">
                 <div>
                   <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">

@@ -38,7 +38,7 @@ export const TimetableScheduleView = ({
   return (
     <div className="space-y-6">
       {/* Header Controls Bar */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-card border border-white/10 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
@@ -143,8 +143,8 @@ export const TimetableScheduleView = ({
           return (
             <div
               key={day}
-              className={`bg-slate-900 border rounded-2xl p-4 flex flex-col justify-between shadow-lg transition-all ${
-                isToday ? 'border-indigo-500/60 ring-1 ring-indigo-500/30' : 'border-slate-800'
+              className={`glass-card rounded-2xl p-4 flex flex-col justify-between shadow-lg transition-all ${
+                isToday ? 'border-indigo-500/60 ring-1 ring-indigo-500/30' : 'border border-white/10'
               }`}
             >
               {/* Day Card Header */}
