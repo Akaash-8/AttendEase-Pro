@@ -72,6 +72,16 @@ export default function App() {
     }
   });
 
+  // Class topics covered map: keyed by `${classId}_${date}`
+  const [classTopics, setClassTopics] = useState(() => {
+    try {
+      const saved = localStorage.getItem('attendease_class_topics');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
   // Weekly Timetable State
   const [timetable, setTimetable] = useState(() => {
     try {
@@ -137,6 +147,20 @@ export default function App() {
   // Active records for current class and selected date
   const currentKey = `${currentClass?.id}_${selectedDate}`;
   const rawRecords = recordsMap[currentKey] || {};
+  const currentTopic = classTopics[currentKey] || '';
+
+  const handleTopicChange = (newTopic) => {
+    setClassTopics((prev) => {
+      const updated = {
+        ...prev,
+        [currentKey]: newTopic,
+      };
+      try {
+        localStorage.setItem('attendease_class_topics', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
 
   // Build complete records for students (fallback to 'present' if not explicitly marked yet)
   const records = {};
@@ -348,8 +372,9 @@ export default function App() {
   };
 
   // Automated Email Dispatch Simulator
-  const handleSendEmails = async (template, absentees) => {
+  const handleSendEmails = async (template, absentees, topicCovered = '') => {
     await new Promise((resolve) => setTimeout(resolve, 800)); // Simulate async network dispatch
+    const topicToRecord = topicCovered || currentTopic || 'General Syllabus';
 
     const newLogs = absentees.map((s) => {
       const pct = s.totalClasses > 0 ? ((s.attendedClasses / s.totalClasses) * 100).toFixed(1) : '0';
@@ -360,6 +385,7 @@ export default function App() {
         class_name: currentClass.name,
         date: selectedDate,
         attendance_percentage: pct,
+        topic_covered: topicToRecord,
         faculty_name: currentUser.name,
         faculty_designation: currentUser.designation,
         department: currentUser.department,
@@ -374,6 +400,7 @@ export default function App() {
         courseName: `${currentClass.courseCode} (${currentClass.name})`,
         className: currentClass.name,
         subject,
+        topicCovered: topicToRecord,
         status: 'sent',
         dateMarked: selectedDate,
       };
@@ -390,7 +417,8 @@ export default function App() {
       `${currentClass.courseCode} - ${currentClass.courseName}`,
       selectedDate,
       currentClass.name,
-      currentUser.name
+      currentUser.name,
+      currentTopic
     );
   };
 
@@ -493,6 +521,8 @@ export default function App() {
               holidayInfo={activeHoliday}
               onToggleHoliday={handleToggleHoliday}
               selectedDate={selectedDate}
+              currentTopic={currentTopic}
+              onTopicChange={handleTopicChange}
             />
           </>
         )}
@@ -544,6 +574,8 @@ export default function App() {
         className={currentClass.name}
         faculty={currentUser}
         date={selectedDate}
+        topic={currentTopic}
+        onTopicChange={handleTopicChange}
         template={DEFAULT_EMAIL_TEMPLATE}
         onSendEmails={handleSendEmails}
       />

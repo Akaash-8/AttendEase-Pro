@@ -1,9 +1,18 @@
-export const exportToCSV = (students, records, course, date, className = '', facultyName = '') => {
+export const exportToCSV = (
+  students,
+  records,
+  course,
+  date,
+  className = '',
+  facultyName = '',
+  topicCovered = ''
+) => {
   const metaRows = [
     `# AttendEase Pro Attendance Report`,
     `# Course: ${course}`,
     ...(className ? [`# Class / Section: ${className}`] : []),
     ...(facultyName ? [`# Instructor: ${facultyName}`] : []),
+    ...(topicCovered ? [`# Class Topic Covered: ${topicCovered}`] : []),
     `# Date: ${date}`,
     `# Generated: ${new Date().toLocaleString()}`,
     '',

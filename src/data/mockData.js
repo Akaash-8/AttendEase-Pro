@@ -498,7 +498,7 @@ export const CLASSES_DATA = {
 export const INITIAL_STUDENTS = CLASSES_DATA.cse_3a.students;
 
 export const DEFAULT_EMAIL_TEMPLATE = {
-  subject: 'Absence Notice: Attendance Alert for {{student_name}} - {{course_name}}',
+  subject: 'Absence Notice: Missed Class on "{{topic_covered}}" - {{course_name}}',
   body: `Dear {{student_name}} and {{guardian_name}},
 
 This is an automated notification from the Academic Department regarding your absence in {{course_name}} ({{class_name}}) on {{date}}.
@@ -506,8 +506,13 @@ This is an automated notification from the Academic Department regarding your ab
 Academic Record Summary:
 - Current Attendance: {{attendance_percentage}}%
 - Status for Today: Marked Absent
+- Topic Covered in Class: {{topic_covered}}
 
-Regular attendance is mandatory to satisfy the minimum 75% institutional requirement. If this absence was due to medical or official reasons, please submit supporting documentation to the course instructor within 48 hours.
+Curriculum Catch-Up Notice:
+During today's lecture, the class covered: "{{topic_covered}}".
+Please review the course syllabus materials, consult the class presentation notes, and coordinate with the instructor to ensure this coursework is made up promptly.
+
+Regular attendance is mandatory to satisfy the minimum 75% institutional requirement. If this absence was due to medical or official reasons, please submit supporting documentation within 48 hours.
 
 Regards,
 {{faculty_name}}

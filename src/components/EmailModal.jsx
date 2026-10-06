@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Send, ExternalLink } from 'lucide-react';
+import { X, Send, ExternalLink, BookOpen } from 'lucide-react';
 import { renderTemplate, createMailtoLink } from '../utils/emailUtils';
 
 export const EmailModal = ({
@@ -11,16 +11,25 @@ export const EmailModal = ({
   className = '',
   faculty,
   date,
+  topic = '',
+  onTopicChange,
   template,
   onSendEmails,
 }) => {
   const [currentTemplate, setCurrentTemplate] = useState(template);
+  const [currentTopic, setCurrentTopic] = useState(topic || '');
   const [ccGuardians, setCcGuardians] = useState(true);
   const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
     setCurrentTemplate(template);
   }, [template]);
+
+  useEffect(() => {
+    if (topic) {
+      setCurrentTopic(topic);
+    }
+  }, [topic]);
 
   if (!isOpen) return null;
 
@@ -37,6 +46,8 @@ export const EmailModal = ({
 
   const previewPercentage = ((previewStudent.attendedClasses / previewStudent.totalClasses) * 100).toFixed(1);
 
+  const displayTopic = currentTopic.trim() || 'General Course Syllabus & Exercises';
+
   const templateVars = {
     student_name: previewStudent.name,
     guardian_name: previewStudent.guardianName,
@@ -44,6 +55,7 @@ export const EmailModal = ({
     class_name: className,
     date,
     attendance_percentage: previewPercentage,
+    topic_covered: displayTopic,
     faculty_name: faculty?.name || 'Department Faculty',
     faculty_designation: faculty?.designation || 'Course Instructor',
     department: faculty?.department || 'Department of Computer Science',
@@ -54,7 +66,10 @@ export const EmailModal = ({
 
   const handleSend = async () => {
     setIsSending(true);
-    await onSendEmails(currentTemplate, absentStudents);
+    if (onTopicChange && currentTopic !== topic) {
+      onTopicChange(currentTopic);
+    }
+    await onSendEmails(currentTemplate, absentStudents, displayTopic);
     setIsSending(false);
     onClose();
   };
@@ -76,12 +91,36 @@ export const EmailModal = ({
               Notifying {absentStudents.length} student{absentStudents.length === 1 ? '' : 's'} flagged absent in {className || course}
             </p>
           </div>
-          <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors">
+          <button
+            onClick={onClose}
+            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5 space-y-4 overflow-y-auto text-xs">
+          {/* Topic Covered Input Card */}
+          <div className="bg-indigo-950/20 border border-indigo-500/30 rounded-xl p-3.5 space-y-1.5">
+            <label className="block text-slate-200 font-semibold flex items-center gap-1.5">
+              <BookOpen className="w-4 h-4 text-indigo-400" />
+              Topic Covered in Class Today (Included in Absentee Alert)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Binary Search Trees, AVL Balancing & Tree Rotations"
+              value={currentTopic}
+              onChange={(e) => {
+                setCurrentTopic(e.target.value);
+                if (onTopicChange) onTopicChange(e.target.value);
+              }}
+              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-slate-100 placeholder-slate-500 outline-none focus:border-indigo-500 font-medium"
+            />
+            <p className="text-[11px] text-slate-400">
+              This topic will replace <code className="text-indigo-300">{'{{topic_covered}}'}</code> in the email subject and message body.
+            </p>
+          </div>
+
           <div>
             <label className="block text-slate-300 font-medium mb-1">Email Subject</label>
             <input
@@ -102,6 +141,7 @@ export const EmailModal = ({
             />
             <div className="text-[10px] text-slate-500 mt-1 flex flex-wrap gap-2">
               <span>Dynamic Tags:</span>
+              <code className="text-amber-300 bg-amber-950/40 px-1 py-0.5 rounded">{'{{topic_covered}}'}</code>
               <code>{'{{student_name}}'}</code>
               <code>{'{{guardian_name}}'}</code>
               <code>{'{{course_name}}'}</code>

@@ -6,6 +6,7 @@ export const renderTemplate = (template, vars) => {
     .replace(/{{class_name}}/g, vars.class_name || '')
     .replace(/{{date}}/g, vars.date || '')
     .replace(/{{attendance_percentage}}/g, vars.attendance_percentage || '')
+    .replace(/{{topic_covered}}/g, vars.topic_covered || 'General Course Syllabus')
     .replace(/{{faculty_name}}/g, vars.faculty_name || '')
     .replace(/{{faculty_designation}}/g, vars.faculty_designation || '')
     .replace(/{{department}}/g, vars.department || '');

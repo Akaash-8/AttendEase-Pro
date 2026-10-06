@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Mail, AlertCircle, Edit3, UserPlus, Calendar, Sparkles } from 'lucide-react';
+import { Search, Mail, AlertCircle, Edit3, UserPlus, Calendar, BookOpen } from 'lucide-react';
 
 export const AttendanceTable = ({
   students,
@@ -13,6 +13,8 @@ export const AttendanceTable = ({
   holidayInfo,
   onToggleHoliday,
   selectedDate,
+  currentTopic = '',
+  onTopicChange,
 }) => {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
@@ -144,6 +146,30 @@ export const AttendanceTable = ({
             Dispatch Absentees ({absentCount})
           </button>
         </div>
+      </div>
+
+      {/* Today's Class Topic Covered Bar */}
+      <div className="px-4 py-2.5 bg-slate-800/30 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2 flex-1 max-w-3xl">
+          <BookOpen className="w-4 h-4 text-indigo-400 shrink-0" />
+          <span className="font-semibold text-slate-300 shrink-0">Topic Covered Today:</span>
+          <input
+            type="text"
+            placeholder="e.g. Binary Search Trees, AVL Balancing & Tree Rotations (auto-embedded in absentee alerts)"
+            value={currentTopic || ''}
+            onChange={(e) => onTopicChange && onTopicChange(e.target.value)}
+            className="bg-slate-800 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-slate-100 placeholder-slate-500 text-xs outline-none focus:border-indigo-500 w-full font-medium"
+          />
+        </div>
+        {currentTopic?.trim() ? (
+          <span className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-800/50 px-2.5 py-1 rounded-md shrink-0 flex items-center gap-1 font-medium">
+            <span>✓ Embedded in absentee notices</span>
+          </span>
+        ) : (
+          <span className="text-[11px] text-slate-500 shrink-0">
+            Add topic to notify absentees what was missed
+          </span>
+        )}
       </div>
 
       {/* Roster Table */}
