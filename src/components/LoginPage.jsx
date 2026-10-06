@@ -16,8 +16,18 @@ import {
   Clock,
 } from 'lucide-react';
 import { STAFF_ACCOUNTS, CLASSES_DATA } from '../data/mockData';
+import { ProfileAvatar } from './ProfileAvatar';
 
 export const LoginPage = ({ onLogin }) => {
+  const staffList = (() => {
+    try {
+      const saved = localStorage.getItem('attendease_staff_accounts');
+      return saved ? JSON.parse(saved) : STAFF_ACCOUNTS;
+    } catch {
+      return STAFF_ACCOUNTS;
+    }
+  })();
+
   const [emailOrId, setEmailOrId] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -37,7 +47,7 @@ export const LoginPage = ({ onLogin }) => {
 
     setTimeout(() => {
       const trimmed = emailOrId.trim().toLowerCase();
-      const staff = STAFF_ACCOUNTS.find(
+      const staff = staffList.find(
         (s) =>
           (s.email.toLowerCase() === trimmed || s.staffId.toLowerCase() === trimmed) &&
           s.password === password
@@ -268,7 +278,7 @@ export const LoginPage = ({ onLogin }) => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {STAFF_ACCOUNTS.map((staff) => {
+                {staffList.map((staff) => {
                   const assignedClasses = staff.assignedClassIds.map((cid) => CLASSES_DATA[cid]);
                   return (
                     <button
@@ -277,11 +287,13 @@ export const LoginPage = ({ onLogin }) => {
                       className="group text-left p-3 rounded-xl bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 hover:border-indigo-500/50 transition-all duration-200 flex flex-col justify-between"
                     >
                       <div className="flex items-center gap-2.5">
-                        <div
-                          className={`w-9 h-9 rounded-lg bg-gradient-to-tr ${staff.avatarColor} flex items-center justify-center text-white text-xs font-bold shadow-md shrink-0`}
-                        >
-                          {staff.avatar}
-                        </div>
+                        <ProfileAvatar
+                          name={staff.name}
+                          photoUrl={staff.photoUrl}
+                          size="md"
+                          avatarColor={staff.avatarColor}
+                          shape="rounded-lg"
+                        />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors truncate">

@@ -17,7 +17,9 @@ import {
   DEFAULT_EMAIL_TEMPLATE,
   INITIAL_TIMETABLE,
   INITIAL_HOLIDAYS,
+  STAFF_ACCOUNTS,
 } from './data/mockData';
+import { StaffProfileModal } from './components/StaffProfileModal';
 import { renderTemplate } from './utils/emailUtils';
 import { exportToCSV } from './utils/exportUtils';
 import { BookOpen, MapPin, Clock, Users, CheckCircle2, Building2 } from 'lucide-react';
@@ -27,7 +29,12 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState(() => {
     try {
       const saved = localStorage.getItem('attendease_current_user');
-      return saved ? JSON.parse(saved) : null;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        const original = STAFF_ACCOUNTS.find((s) => s.id === parsed.id) || {};
+        return { ...original, ...parsed };
+      }
+      return null;
     } catch {
       return null;
     }
@@ -108,6 +115,7 @@ export default function App() {
   const [editingStudent, setEditingStudent] = useState(null);
   const [isTimetableModalOpen, setIsTimetableModalOpen] = useState(false);
   const [editingSlot, setEditingSlot] = useState(null);
+  const [isStaffProfileOpen, setIsStaffProfileOpen] = useState(false);
 
   // Authentication Handlers
   const handleLogin = (staff) => {
@@ -118,6 +126,20 @@ export default function App() {
     if (staff.assignedClassIds?.length > 0) {
       setSelectedClassId(staff.assignedClassIds[0]);
     }
+  };
+
+  const handleSaveStaffProfile = (updatedStaff) => {
+    setCurrentUser(updatedStaff);
+    try {
+      localStorage.setItem('attendease_current_user', JSON.stringify(updatedStaff));
+    } catch {}
+
+    try {
+      const savedStaffList = localStorage.getItem('attendease_staff_accounts');
+      const staffList = savedStaffList ? JSON.parse(savedStaffList) : STAFF_ACCOUNTS;
+      const updatedList = staffList.map((s) => (s.id === updatedStaff.id ? updatedStaff : s));
+      localStorage.setItem('attendease_staff_accounts', JSON.stringify(updatedList));
+    } catch {}
   };
 
   const handleLogout = () => {
@@ -437,6 +459,7 @@ export default function App() {
         setSelectedDate={setSelectedDate}
         holidayInfo={activeHoliday}
         onLogout={handleLogout}
+        onOpenStaffProfile={() => setIsStaffProfileOpen(true)}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -590,6 +613,7 @@ export default function App() {
         onAddStudent={handleAddStudent}
         onUpdateStudent={handleUpdateStudent}
         onDeleteStudent={handleDeleteStudent}
+        onOpenFullEdit={(s) => setEditingStudent(s)}
       />
 
       {/* Quick Edit Student Modal (accessible from row pencil icon or quick action) */}
@@ -611,6 +635,15 @@ export default function App() {
         slot={editingSlot}
         availableClasses={availableClasses}
         onSave={handleSaveSlot}
+      />
+
+      {/* Faculty Profile Modal */}
+      <StaffProfileModal
+        isOpen={isStaffProfileOpen}
+        onClose={() => setIsStaffProfileOpen(false)}
+        currentUser={currentUser}
+        onSaveProfile={handleSaveStaffProfile}
+        availableClasses={availableClasses}
       />
     </div>
   );

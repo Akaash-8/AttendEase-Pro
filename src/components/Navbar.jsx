@@ -11,7 +11,9 @@ import {
   CalendarDays,
   Clock,
   Sparkles,
+  User,
 } from 'lucide-react';
+import { ProfileAvatar } from './ProfileAvatar';
 
 export const Navbar = ({
   activeTab,
@@ -26,6 +28,7 @@ export const Navbar = ({
   setSelectedDate,
   holidayInfo,
   onLogout,
+  onOpenStaffProfile,
 }) => {
   const currentClass = availableClasses.find((c) => c.id === selectedClassId) || availableClasses[0];
 
@@ -50,8 +53,22 @@ export const Navbar = ({
               </div>
             </div>
 
-            {/* Mobile Logout (shown only on small screens) */}
+            {/* Mobile Profile & Logout (shown only on small screens) */}
             <div className="flex lg:hidden items-center gap-2">
+              {currentUser && (
+                <button
+                  onClick={onOpenStaffProfile}
+                  title="My Faculty Profile"
+                  className="p-1 rounded-lg bg-slate-800 border border-slate-700 transition-colors"
+                >
+                  <ProfileAvatar
+                    name={currentUser.name}
+                    photoUrl={currentUser.photoUrl}
+                    size="xs"
+                    avatarColor={currentUser.avatarColor}
+                  />
+                </button>
+              )}
               <button
                 onClick={onLogout}
                 title="Log out"
@@ -123,23 +140,27 @@ export const Navbar = ({
             {/* Staff Profile Pill & Logout (Desktop) */}
             {currentUser && (
               <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-800">
-                <div className="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 rounded-xl px-2.5 py-1">
-                  <div
-                    className={`w-7 h-7 rounded-lg bg-gradient-to-tr ${
-                      currentUser.avatarColor || 'from-indigo-600 to-violet-600'
-                    } flex items-center justify-center text-white text-[11px] font-bold shadow-sm shrink-0`}
-                  >
-                    {currentUser.avatar}
-                  </div>
+                <button
+                  type="button"
+                  onClick={onOpenStaffProfile}
+                  className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-indigo-500/50 rounded-xl px-2.5 py-1 transition-all group text-left cursor-pointer"
+                  title="Click to view & edit your faculty profile details and photo"
+                >
+                  <ProfileAvatar
+                    name={currentUser.name}
+                    photoUrl={currentUser.photoUrl}
+                    size="sm"
+                    avatarColor={currentUser.avatarColor}
+                  />
                   <div className="text-left">
-                    <div className="text-xs font-bold text-white leading-tight truncate max-w-[140px]">
+                    <div className="text-xs font-bold text-white leading-tight truncate max-w-[130px] group-hover:text-indigo-300 transition-colors">
                       {currentUser.name}
                     </div>
-                    <div className="text-[10px] text-slate-400 truncate max-w-[140px]">
+                    <div className="text-[10px] text-slate-400 truncate max-w-[130px]">
                       {currentUser.staffId || currentUser.designation}
                     </div>
                   </div>
-                </div>
+                </button>
 
                 <button
                   onClick={onLogout}

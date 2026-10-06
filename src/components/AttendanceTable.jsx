@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Search, Mail, AlertCircle, Edit3, UserPlus, Calendar, BookOpen } from 'lucide-react';
+import { Search, Mail, AlertCircle, Edit3, UserPlus, Calendar, BookOpen, Phone } from 'lucide-react';
+import { ProfileAvatar } from './ProfileAvatar';
 
 export const AttendanceTable = ({
   students,
@@ -202,29 +203,76 @@ export const AttendanceTable = ({
 
                 return (
                   <tr key={student.id} className="hover:bg-slate-800/30 transition-colors group">
-                    <td className="py-3.5 px-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-white">{student.name}</span>
-                        {onEditStudent && (
-                          <button
-                            onClick={() => onEditStudent(student)}
-                            title={`Edit ${student.name}'s details`}
-                            className="p-1 rounded text-slate-500 hover:text-indigo-400 hover:bg-slate-800 transition-colors"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-                      <div className="text-slate-400 text-[11px] flex gap-2 items-center mt-0.5">
-                        <span className="font-mono text-slate-300">{student.rollNo}</span>
-                        <span>•</span>
-                        <span>{student.email}</span>
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          onClick={() => onEditStudent && onEditStudent(student)}
+                          title={`Edit ${student.name}'s profile photo & details`}
+                          className="cursor-pointer focus:outline-none transition-transform hover:scale-105 shrink-0"
+                        >
+                          <ProfileAvatar
+                            name={student.name}
+                            photoUrl={student.photoUrl}
+                            size="md"
+                            shape="rounded-xl"
+                          />
+                        </button>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-1.5">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span
+                                onClick={() => onEditStudent && onEditStudent(student)}
+                                className="font-semibold text-white hover:text-indigo-300 cursor-pointer transition-colors truncate"
+                              >
+                                {student.name}
+                              </span>
+                              {student.bloodGroup && (
+                                <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-950/40 text-rose-300 border border-rose-800/50 shrink-0">
+                                  {student.bloodGroup}
+                                </span>
+                              )}
+                            </div>
+                            {onEditStudent && (
+                              <button
+                                onClick={() => onEditStudent(student)}
+                                title={`Edit ${student.name}'s details`}
+                                className="p-1 rounded text-slate-500 hover:text-indigo-400 hover:bg-slate-800 transition-colors shrink-0"
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                          <div className="text-slate-400 text-[11px] flex flex-wrap gap-x-2 gap-y-0.5 items-center mt-0.5">
+                            <span className="font-mono text-slate-300">{student.rollNo}</span>
+                            <span>•</span>
+                            <span className="truncate max-w-[120px]">{student.email}</span>
+                            {student.phone && (
+                              <>
+                                <span>•</span>
+                                <span className="text-emerald-400 flex items-center gap-0.5">
+                                  <Phone className="w-2.5 h-2.5" />
+                                  {student.phone}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-4">
-                      <div className="text-slate-200">{student.guardianName || 'N/A'}</div>
-                      <div className="text-slate-400 text-[11px]">{student.guardianEmail || 'N/A'}</div>
+                    <td className="py-3 px-4">
+                      <div className="text-slate-200 font-medium">
+                        {student.guardianName || 'N/A'}{' '}
+                        {student.guardianRelation && (
+                          <span className="text-slate-500 text-[10px]">({student.guardianRelation})</span>
+                        )}
+                      </div>
+                      <div className="text-slate-400 text-[11px] flex flex-wrap items-center gap-x-2">
+                        <span>{student.guardianEmail || 'N/A'}</span>
+                        {student.guardianPhone && (
+                          <span className="text-slate-400 text-[10px]">📞 {student.guardianPhone}</span>
+                        )}
+                      </div>
                     </td>
 
                     <td className="py-3.5 px-4 text-center">

@@ -27,13 +27,17 @@ async function seedDatabase() {
     console.log('[2/6] Seeding faculty/staff profiles...');
     for (const staff of STAFF_ACCOUNTS) {
       await query(
-        `INSERT INTO staff (id, staff_id, name, email, password_hash, designation, department, avatar, avatar_color, assigned_class_ids)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+        `INSERT INTO staff (id, staff_id, name, email, password_hash, designation, department, phone, qualification, office_room, joining_date, emergency_contact, bio, photo_url, avatar, avatar_color, assigned_class_ids)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
          ON CONFLICT (id) DO UPDATE SET
            name = EXCLUDED.name,
            email = EXCLUDED.email,
            designation = EXCLUDED.designation,
            department = EXCLUDED.department,
+           phone = EXCLUDED.phone,
+           qualification = EXCLUDED.qualification,
+           office_room = EXCLUDED.office_room,
+           photo_url = EXCLUDED.photo_url,
            assigned_class_ids = EXCLUDED.assigned_class_ids;`,
         [
           staff.id,
@@ -43,6 +47,13 @@ async function seedDatabase() {
           staff.password, // In a prod environment with bcrypt, hash this
           staff.designation,
           staff.department,
+          staff.phone || null,
+          staff.qualification || null,
+          staff.officeRoom || null,
+          staff.joiningDate || null,
+          staff.emergencyContact || null,
+          staff.bio || null,
+          staff.photoUrl || null,
           staff.avatar,
           staff.avatarColor,
           staff.assignedClassIds,
@@ -78,14 +89,18 @@ async function seedDatabase() {
       // Seed Students for this class
       for (const student of cls.students) {
         await query(
-          `INSERT INTO students (id, roll_no, name, email, guardian_name, guardian_email, class_id, total_classes, attended_classes)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+          `INSERT INTO students (id, roll_no, name, email, phone, dob, gender, blood_group, address, guardian_name, guardian_relation, guardian_phone, guardian_email, photo_url, class_id, total_classes, attended_classes)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
            ON CONFLICT (id) DO UPDATE SET
              name = EXCLUDED.name,
              roll_no = EXCLUDED.roll_no,
              email = EXCLUDED.email,
+             phone = EXCLUDED.phone,
+             blood_group = EXCLUDED.blood_group,
              guardian_name = EXCLUDED.guardian_name,
+             guardian_phone = EXCLUDED.guardian_phone,
              guardian_email = EXCLUDED.guardian_email,
+             photo_url = EXCLUDED.photo_url,
              total_classes = EXCLUDED.total_classes,
              attended_classes = EXCLUDED.attended_classes;`,
           [
@@ -93,8 +108,16 @@ async function seedDatabase() {
             student.rollNo,
             student.name,
             student.email,
-            student.guardianName,
-            student.guardianEmail,
+            student.phone || null,
+            student.dob || null,
+            student.gender || null,
+            student.bloodGroup || null,
+            student.address || null,
+            student.guardianName || null,
+            student.guardianRelation || null,
+            student.guardianPhone || null,
+            student.guardianEmail || null,
+            student.photoUrl || null,
             classId,
             student.totalClasses || 40,
             student.attendedClasses || 30,

@@ -18,6 +18,13 @@ CREATE TABLE IF NOT EXISTS staff (
     password_hash VARCHAR(255) NOT NULL,
     designation VARCHAR(150) NOT NULL,
     department VARCHAR(150) NOT NULL,
+    phone VARCHAR(50),
+    qualification VARCHAR(255),
+    office_room VARCHAR(100),
+    joining_date DATE,
+    emergency_contact VARCHAR(100),
+    bio TEXT,
+    photo_url TEXT,
     avatar VARCHAR(10) DEFAULT 'FA',
     avatar_color VARCHAR(100) DEFAULT 'from-indigo-600 to-violet-600',
     assigned_class_ids TEXT[] DEFAULT '{}',
@@ -44,15 +51,23 @@ CREATE TABLE IF NOT EXISTS classes (
 
 -- ------------------------------------------------------------------------------
 -- 3. STUDENTS TABLE
--- Stores enrolled student roster, guardian contacts, and past attendance ratios
+-- Stores enrolled student roster, guardian contacts, personal details, and past attendance ratios
 -- ------------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS students (
     id VARCHAR(50) PRIMARY KEY,
     roll_no VARCHAR(50) NOT NULL,
     name VARCHAR(150) NOT NULL,
     email VARCHAR(150) NOT NULL,
+    phone VARCHAR(50),
+    dob DATE,
+    gender VARCHAR(20),
+    blood_group VARCHAR(10),
+    address TEXT,
     guardian_name VARCHAR(150),
+    guardian_relation VARCHAR(50),
+    guardian_phone VARCHAR(50),
     guardian_email VARCHAR(150),
+    photo_url TEXT,
     class_id VARCHAR(50) NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
     total_classes INTEGER DEFAULT 0,
     attended_classes INTEGER DEFAULT 0,
